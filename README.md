@@ -4,7 +4,7 @@ Live Link - https://document-assistent.streamlit.app/
 A lightweight Retrieval-Augmented question-answering app for PDFs.  
 It extracts text from an uploaded PDF, finds the most relevant passages using semantic embeddings, and asks Google Gemini to answer with a short **Answer** + **Justification**.
 
-## ✨ Features
+##  Features
 - PDF upload (policy docs, manuals, etc.)
 - Text extraction with `pdfplumber`
 - Semantic retrieval with `SentenceTransformer (all-MiniLM-L6-v2)`
@@ -12,7 +12,7 @@ It extracts text from an uploaded PDF, finds the most relevant passages using se
 - History saved in SQLite
 - Simple Streamlit UI
 
-## 🧱 Tech Stack
+##  Tech Stack
 - **Python**, **Streamlit**
 - **pdfplumber** (PDF text)
 - **sentence-transformers** + cosine similarity (retrieval)
@@ -20,7 +20,7 @@ It extracts text from an uploaded PDF, finds the most relevant passages using se
 - **SQLite** + `sqlite3`
 - **python-dotenv`** for secrets
 
-## 📂 Project Structure
+##  Project Structure
 
 .
 ├─ app.py # Streamlit app
@@ -40,7 +40,7 @@ It extracts text from an uploaded PDF, finds the most relevant passages using se
 
 
 
-## 🔑 Environment
+##  Environment
 Create a `.env` in the project root:
 
 
@@ -51,7 +51,7 @@ GEMINI_API_KEY=YOUR_KEY_FROM_AI_STUDIO
 > If the model id changes in the future, update it in `backend/gemini_api.py`
 > (e.g., `models/gemini-1.5-flash` or `models/gemini-2.5-pro`).
 
-## ▶️ Run locally
+##  Run locally
 ```bash
 # (Recommended) create & activate a venv
 python -m venv .venv
@@ -66,7 +66,7 @@ streamlit run app.py
 
 
 
-⚙️ How it works (RAG in short)
+ How it works (RAG in short)
 
 Extract text from PDF → pdfplumber
 
@@ -78,7 +78,7 @@ Retrieve top-k similar chunks (cosine similarity)
 
 Generate answer with Gemini using retrieved context
 
-🧪 Sample prompt
+ Sample prompt
 
 “Tell me about Bajaj Allianz Diagnostic Centre.”
 The app finds the section defining it and returns a concise Answer with a Justification citing that section.
@@ -86,7 +86,7 @@ The app finds the section defining it and returns a concise Answer with a Justif
 
 
 
-🩹 Troubleshooting
+ Troubleshooting
 
 403 ACCESS_TOKEN_SCOPE_INSUFFICIENT
 Use API-key auth (not OAuth). Put GEMINI_API_KEY in .env and ensure genai.configure(api_key=...) is called.
@@ -103,7 +103,7 @@ Increase top_k or reduce chunk size in embeddings.py.
 
 
 
-🚀 Roadmap
+ Roadmap
 
 UI polish (cards, highlights)
 
